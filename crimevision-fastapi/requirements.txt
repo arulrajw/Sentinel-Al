@@ -2,7 +2,6 @@ fastapi
 uvicorn
 sqlalchemy
 pymysql
-cryptography
 python-dotenv
 pydantic
 python-multipart

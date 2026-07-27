@@ -1,16 +1,16 @@
 {
-  "command": "node server.cjs",
-  "build_path": "./",
   "stack": "node18",
-  "memory": 1024,
+  "command": "sh start.sh",
+  "build_path": ".",
   "scripts": {
-    "package": "npm install && npm run build"
+    "build": "npm install && npm run build"
   },
   "ignore": [
-    "node_modules/**",
     "node_modules",
-    ".git/**",
-    ".vscode/**",
-    "*.log"
+    "dist",
+    ".git",
+    ".vscode",
+    "*.log",
+    ".env"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "stack": "python_3_11",
+  "command": "python run.py",
+  "build_path": ".",
+  "ignore": [
+    "node_modules/**",
+    "node_modules",
+    ".git/**",
+    ".vscode/**",
+    "*.log",
+    ".env"
+  ],
+  "memory": 1024
+}

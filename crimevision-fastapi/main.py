@@ -62,7 +62,7 @@ app.add_middleware(
 def startup_event():
     try:
         logger.info("Initializing Sentinel AI Backend startup sequence...")
-        db_connected = verify_db_connection(max_retries=3, retry_delay=1.0)
+        db_connected = verify_db_connection(max_retries=1, retry_delay=0.1)
         
         if db_connected:
             Base.metadata.create_all(bind=engine)
@@ -89,7 +89,7 @@ def startup_event():
                 print("\n==============================")
                 print("Sentinel-AI Startup")
                 print("==============================")
-                print("✓ MySQL Connected" if "mysql" in str(engine.url).lower() else "✓ Database Connected")
+                print("[OK] MySQL Connected" if "mysql" in str(engine.url).lower() else "[OK] Database Connected")
                 print(f"Database: {db_name}")
                 print(f"Tables Found: {table_count}")
                 print(f"Total Cases: {total_cases}")
@@ -111,9 +111,9 @@ def startup_event():
             is_healthy, db_name, exc = check_database_health()
             print("\n[FAIL] MySQL Connection Failed" if "mysql" in str(engine.url).lower() else "\n[FAIL] Database Connection Failed")
             print(f"Reason: {exc}")
-            logger.warning("Database connection unavailable at startup. Server starting in standalone mode.")
+            logger.error(f"Database connection unavailable at startup: {exc}")
     except Exception as exc:
-        logger.error(f"Startup warning (non-fatal): {exc}", exc_info=True)
+        logger.error(f"Startup error (fatal): {exc}", exc_info=True)
 
 # Include Routers for all dashboards
 app.include_router(auth.router, prefix="/auth", tags=["auth"])

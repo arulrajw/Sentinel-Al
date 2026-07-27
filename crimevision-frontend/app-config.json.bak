@@ -1,12 +1,8 @@
 {
-  "name": "sentinel-ai-frontend",
-  "stack": "node18",
   "command": "node server.cjs",
   "build_path": "./",
-  "env_variables": {
-    "X_CATALYST_PORT": "9000",
-    "PORT": "9000"
-  },
+  "stack": "node18",
+  "memory": 1024,
   "ignore": [
     "node_modules/**",
     "node_modules",

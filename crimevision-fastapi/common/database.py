@@ -33,7 +33,8 @@ elif MYSQL_HOST or MYSQL_PASSWORD:
     encoded_pwd = urllib.parse.quote_plus(MYSQL_PASSWORD) if MYSQL_PASSWORD else ""
     DATABASE_URL = f"mysql+pymysql://{MYSQL_USER}:{encoded_pwd}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DATABASE}"
 else:
-    DATABASE_URL = f"sqlite:///{DB_PATH}"
+    # Use /tmp for SQLite since it's the only guaranteed writable directory in AppSail
+    DATABASE_URL = "sqlite:////tmp/crimevision.db"
 
 if "mysql+pymysql" in DATABASE_URL:
     if "?" in DATABASE_URL:
@@ -155,7 +156,10 @@ def check_database_health() -> tuple[bool, str, Exception | None]:
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-            db_name = conn.execute(text("SELECT DATABASE()")).scalar()
+            if "sqlite" in str(engine.url):
+                db_name = "sqlite"
+            else:
+                db_name = conn.execute(text("SELECT DATABASE()")).scalar()
         return True, db_name or "sqlite", None
     except Exception as exc:
         logger.warning(f"Database health ping failed: {exc}")
